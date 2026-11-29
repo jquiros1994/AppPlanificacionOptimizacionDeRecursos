@@ -82,6 +82,10 @@ class EvaluadorAptitud:
             valor, costo, validacion.horas_retraso, asignadas, len(pendientes), conflictos, validacion,
         )
 
+    def limpiar_cache(self) -> None:
+        """Descarta las validaciones guardadas. Cada ejecución empieza sin caché para que su tiempo sea comparable."""
+        self._cache.clear()
+
     def validar(self, planificacion: Planificacion) -> ResultadoValidacion:
         clave = planificacion.asignaciones
         if clave not in self._cache:

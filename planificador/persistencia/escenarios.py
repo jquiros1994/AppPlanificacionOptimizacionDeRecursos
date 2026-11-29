@@ -102,6 +102,18 @@ def cargar_escenario(ruta: str | Path) -> EscenarioGuardado:
     return escenario_desde_documento(leer_json(ruta, TIPO), ruta)
 
 
+def cargar_o_generar(
+    archivo: str | Path | None = None, tamano: str = "pequeno", semilla: int = 2026,
+) -> EscenarioGuardado:
+    """Escenario de un archivo o, sin archivo, generado con el tamaño y la semilla indicados."""
+    if archivo is not None:
+        return cargar_escenario(archivo)
+    from planificador.escenarios import ConfiguracionEscenario, generar_escenario
+    return EscenarioGuardado.desde_generado(
+        generar_escenario(ConfiguracionEscenario(tamano=tamano, semilla=semilla)),
+    )
+
+
 def listar_escenarios(carpeta: str | Path) -> list[dict[str, Any]]:
     """Resumen de cada archivo de la carpeta. Los dañados aparecen con su error, sin interrumpir."""
     resultado = []
