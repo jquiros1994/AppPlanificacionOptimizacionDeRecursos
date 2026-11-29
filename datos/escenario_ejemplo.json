@@ -1,0 +1,500 @@
+{
+  "tipo": "escenario",
+  "version_esquema": 1,
+  "nombre": "ejemplo-pequeno-2026",
+  "guardado_en": "2026-11-27T23:04:15",
+  "metadatos": {
+    "origen": "generador",
+    "tamano": "pequeno",
+    "semilla": 2026,
+    "fecha_inicio": "2026-11-02T08:00:00",
+    "dias": 5,
+    "version_generador": "1"
+  },
+  "huella": "b0c485fee9c00ad3ac0b747bf90029cfde0e5079fa53935ae6076864b4ac409d",
+  "horizonte": {
+    "inicio": "2026-11-02T08:00:00",
+    "fin": "2026-11-06T17:00:00"
+  },
+  "recursos": [
+    {
+      "id": "R001",
+      "nombre": "Recurso 001",
+      "tipo": "humano",
+      "capacidad": 1,
+      "costo_hora": 1000.0,
+      "habilidades": [
+        "calibracion"
+      ],
+      "disponibilidad": [
+        {
+          "inicio": "2026-11-02T08:00:00",
+          "fin": "2026-11-02T14:00:00"
+        },
+        {
+          "inicio": "2026-11-03T08:00:00",
+          "fin": "2026-11-03T12:00:00"
+        },
+        {
+          "inicio": "2026-11-04T09:00:00",
+          "fin": "2026-11-04T17:00:00"
+        },
+        {
+          "inicio": "2026-11-05T09:00:00",
+          "fin": "2026-11-05T17:00:00"
+        },
+        {
+          "inicio": "2026-11-06T09:00:00",
+          "fin": "2026-11-06T13:00:00"
+        }
+      ],
+      "estado": "activo"
+    },
+    {
+      "id": "R002",
+      "nombre": "Recurso 002",
+      "tipo": "equipo",
+      "capacidad": 2,
+      "costo_hora": 5500.0,
+      "habilidades": [
+        "inspeccion",
+        "logistica"
+      ],
+      "disponibilidad": [
+        {
+          "inicio": "2026-11-02T08:00:00",
+          "fin": "2026-11-02T14:00:00"
+        },
+        {
+          "inicio": "2026-11-03T08:00:00",
+          "fin": "2026-11-03T14:00:00"
+        },
+        {
+          "inicio": "2026-11-04T08:00:00",
+          "fin": "2026-11-04T16:00:00"
+        },
+        {
+          "inicio": "2026-11-05T09:00:00",
+          "fin": "2026-11-05T17:00:00"
+        },
+        {
+          "inicio": "2026-11-06T09:00:00",
+          "fin": "2026-11-06T13:00:00"
+        }
+      ],
+      "estado": "activo"
+    },
+    {
+      "id": "R003",
+      "nombre": "Recurso 003",
+      "tipo": "unidad_operativa",
+      "capacidad": 3,
+      "costo_hora": 0.0,
+      "habilidades": [
+        "calibracion",
+        "inspeccion",
+        "logistica"
+      ],
+      "disponibilidad": [
+        {
+          "inicio": "2026-11-02T09:00:00",
+          "fin": "2026-11-02T17:00:00"
+        },
+        {
+          "inicio": "2026-11-03T08:00:00",
+          "fin": "2026-11-03T16:00:00"
+        },
+        {
+          "inicio": "2026-11-04T09:00:00",
+          "fin": "2026-11-04T13:00:00"
+        },
+        {
+          "inicio": "2026-11-05T09:00:00",
+          "fin": "2026-11-05T15:00:00"
+        },
+        {
+          "inicio": "2026-11-06T09:00:00",
+          "fin": "2026-11-06T13:00:00"
+        }
+      ],
+      "estado": "activo"
+    },
+    {
+      "id": "R004",
+      "nombre": "Recurso 004",
+      "tipo": "humano",
+      "capacidad": 1,
+      "costo_hora": 6500.0,
+      "habilidades": [
+        "inspeccion",
+        "logistica",
+        "mantenimiento"
+      ],
+      "disponibilidad": [
+        {
+          "inicio": "2026-11-02T09:00:00",
+          "fin": "2026-11-02T15:00:00"
+        },
+        {
+          "inicio": "2026-11-03T09:00:00",
+          "fin": "2026-11-03T15:00:00"
+        },
+        {
+          "inicio": "2026-11-04T08:00:00",
+          "fin": "2026-11-04T14:00:00"
+        },
+        {
+          "inicio": "2026-11-05T09:00:00",
+          "fin": "2026-11-05T13:00:00"
+        },
+        {
+          "inicio": "2026-11-06T09:00:00",
+          "fin": "2026-11-06T17:00:00"
+        }
+      ],
+      "estado": "activo"
+    },
+    {
+      "id": "R005",
+      "nombre": "Recurso 005",
+      "tipo": "equipo",
+      "capacidad": 2,
+      "costo_hora": 7500.0,
+      "habilidades": [
+        "diagnostico",
+        "logistica",
+        "mantenimiento"
+      ],
+      "disponibilidad": [
+        {
+          "inicio": "2026-11-02T09:00:00",
+          "fin": "2026-11-02T17:00:00"
+        },
+        {
+          "inicio": "2026-11-03T08:00:00",
+          "fin": "2026-11-03T16:00:00"
+        },
+        {
+          "inicio": "2026-11-04T08:00:00",
+          "fin": "2026-11-04T12:00:00"
+        },
+        {
+          "inicio": "2026-11-05T08:00:00",
+          "fin": "2026-11-05T16:00:00"
+        },
+        {
+          "inicio": "2026-11-06T08:00:00",
+          "fin": "2026-11-06T16:00:00"
+        }
+      ],
+      "estado": "inactivo"
+    }
+  ],
+  "actividades": [
+    {
+      "id": "A001",
+      "descripcion": "Servicio 001",
+      "duracion_horas": 3.0,
+      "prioridad": "baja",
+      "inicio_permitido": "2026-11-02T11:00:00",
+      "fecha_limite": "2026-11-02T16:00:00",
+      "habilidades_requeridas": [
+        "inspeccion",
+        "logistica"
+      ],
+      "cantidad_recursos": 2,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A002",
+      "descripcion": "Servicio 002",
+      "duracion_horas": 3.0,
+      "prioridad": "media",
+      "inicio_permitido": "2026-11-04T11:00:00",
+      "fecha_limite": "2026-11-04T14:00:00",
+      "habilidades_requeridas": [
+        "inspeccion",
+        "logistica",
+        "mantenimiento"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [
+        "A001"
+      ],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A003",
+      "descripcion": "Servicio 003",
+      "duracion_horas": 1.0,
+      "prioridad": "alta",
+      "inicio_permitido": "2026-11-02T13:00:00",
+      "fecha_limite": "2026-11-02T16:00:00",
+      "habilidades_requeridas": [
+        "calibracion"
+      ],
+      "cantidad_recursos": 2,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A004",
+      "descripcion": "Servicio 004",
+      "duracion_horas": 1.0,
+      "prioridad": "critica",
+      "inicio_permitido": "2026-11-04T10:00:00",
+      "fecha_limite": "2026-11-04T13:00:00",
+      "habilidades_requeridas": [
+        "inspeccion",
+        "logistica",
+        "mantenimiento"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A005",
+      "descripcion": "Servicio 005",
+      "duracion_horas": 0.5,
+      "prioridad": "baja",
+      "inicio_permitido": "2026-11-05T11:00:00",
+      "fecha_limite": "2026-11-05T11:30:00",
+      "habilidades_requeridas": [
+        "inspeccion",
+        "logistica",
+        "mantenimiento"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A006",
+      "descripcion": "Servicio 006",
+      "duracion_horas": 2.0,
+      "prioridad": "media",
+      "inicio_permitido": "2026-11-05T12:00:00",
+      "fecha_limite": "2026-11-05T13:00:00",
+      "habilidades_requeridas": [
+        "calibracion"
+      ],
+      "cantidad_recursos": 2,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A007",
+      "descripcion": "Servicio 007",
+      "duracion_horas": 2.0,
+      "prioridad": "alta",
+      "inicio_permitido": "2026-11-02T12:00:00",
+      "fecha_limite": "2026-11-02T14:00:00",
+      "habilidades_requeridas": [
+        "inspeccion",
+        "logistica",
+        "mantenimiento"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [
+        "A002",
+        "A004"
+      ],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A008",
+      "descripcion": "Servicio 008",
+      "duracion_horas": 0.5,
+      "prioridad": "critica",
+      "inicio_permitido": "2026-11-02T11:00:00",
+      "fecha_limite": "2026-11-02T13:30:00",
+      "habilidades_requeridas": [
+        "calibracion"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A009",
+      "descripcion": "Servicio 009",
+      "duracion_horas": 0.5,
+      "prioridad": "baja",
+      "inicio_permitido": "2026-11-03T12:00:00",
+      "fecha_limite": "2026-11-03T12:15:00",
+      "habilidades_requeridas": [
+        "inspeccion",
+        "logistica"
+      ],
+      "cantidad_recursos": 2,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A010",
+      "descripcion": "Servicio 010",
+      "duracion_horas": 0.5,
+      "prioridad": "media",
+      "inicio_permitido": "2026-11-03T13:00:00",
+      "fecha_limite": "2026-11-03T15:30:00",
+      "habilidades_requeridas": [
+        "especialidad_no_disponible"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A011",
+      "descripcion": "Servicio 011",
+      "duracion_horas": 1.0,
+      "prioridad": "alta",
+      "inicio_permitido": "2026-11-06T12:00:00",
+      "fecha_limite": "2026-11-06T15:00:00",
+      "habilidades_requeridas": [
+        "inspeccion",
+        "logistica"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A012",
+      "descripcion": "Servicio 012",
+      "duracion_horas": 3.0,
+      "prioridad": "critica",
+      "inicio_permitido": "2026-11-02T14:00:00",
+      "fecha_limite": "2026-11-02T15:30:00",
+      "habilidades_requeridas": [
+        "calibracion",
+        "inspeccion",
+        "logistica"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A013",
+      "descripcion": "Servicio 013",
+      "duracion_horas": 3.0,
+      "prioridad": "baja",
+      "inicio_permitido": "2026-11-06T10:00:00",
+      "fecha_limite": "2026-11-06T11:30:00",
+      "habilidades_requeridas": [
+        "calibracion",
+        "inspeccion",
+        "logistica"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A014",
+      "descripcion": "Servicio 014",
+      "duracion_horas": 0.5,
+      "prioridad": "media",
+      "inicio_permitido": "2026-11-05T09:00:00",
+      "fecha_limite": "2026-11-05T09:30:00",
+      "habilidades_requeridas": [
+        "calibracion"
+      ],
+      "cantidad_recursos": 2,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A015",
+      "descripcion": "Servicio 015",
+      "duracion_horas": 3.0,
+      "prioridad": "alta",
+      "inicio_permitido": "2026-11-02T10:00:00",
+      "fecha_limite": "2026-11-02T15:00:00",
+      "habilidades_requeridas": [
+        "calibracion"
+      ],
+      "cantidad_recursos": 2,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A016",
+      "descripcion": "Servicio 016",
+      "duracion_horas": 3.0,
+      "prioridad": "critica",
+      "inicio_permitido": "2026-11-05T13:00:00",
+      "fecha_limite": "2026-11-05T18:00:00",
+      "habilidades_requeridas": [
+        "calibracion"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [
+        "A012"
+      ],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A017",
+      "descripcion": "Servicio 017",
+      "duracion_horas": 1.0,
+      "prioridad": "baja",
+      "inicio_permitido": "2026-11-05T14:00:00",
+      "fecha_limite": "2026-11-05T17:00:00",
+      "habilidades_requeridas": [
+        "calibracion",
+        "inspeccion",
+        "logistica"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A018",
+      "descripcion": "Servicio 018",
+      "duracion_horas": 1.0,
+      "prioridad": "media",
+      "inicio_permitido": "2026-11-03T08:00:00",
+      "fecha_limite": "2026-11-03T11:00:00",
+      "habilidades_requeridas": [
+        "calibracion"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A019",
+      "descripcion": "Servicio 019",
+      "duracion_horas": 0.5,
+      "prioridad": "alta",
+      "inicio_permitido": "2026-11-05T11:00:00",
+      "fecha_limite": "2026-11-05T13:30:00",
+      "habilidades_requeridas": [
+        "inspeccion",
+        "logistica"
+      ],
+      "cantidad_recursos": 1,
+      "dependencias": [],
+      "estado": "pendiente"
+    },
+    {
+      "id": "A020",
+      "descripcion": "Servicio 020",
+      "duracion_horas": 1.0,
+      "prioridad": "critica",
+      "inicio_permitido": "2026-11-03T11:00:00",
+      "fecha_limite": "2026-11-03T12:00:00",
+      "habilidades_requeridas": [
+        "especialidad_no_disponible"
+      ],
+      "cantidad_recursos": 2,
+      "dependencias": [],
+      "estado": "pendiente"
+    }
+  ]
+}
