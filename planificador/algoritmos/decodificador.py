@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import heapq
+from bisect import bisect_right
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -39,6 +40,15 @@ class Decodificador:
         self._candidatos = {
             actividad_id: self._buscar_candidatos(actividad_id)
             for actividad_id in self._pendientes_ids
+        }
+        # Datos fijos de la ejecución, calculados una vez porque la evolución decodifica miles de veces.
+        self._ventanas = {
+            recurso.id: tuple((v.inicio, v.fin) for v in recurso.disponibilidad)
+            for recurso in escenario.recursos.values()
+        }
+        self._inicios_de_ventana = {
+            actividad_id: sorted({inicio for r in candidatos for inicio, _ in self._ventanas[r.id]})
+            for actividad_id, candidatos in self._candidatos.items()
         }
 
     @property
@@ -155,14 +165,14 @@ class Decodificador:
         if self._horizonte is not None:
             minimo = max(minimo, self._horizonte.inicio)
 
-        for inicio in self._instantes_candidatos(minimo, candidatos, ocupacion):
+        for inicio in self._instantes_candidatos(actividad_id, minimo, candidatos, ocupacion):
             intervalo = Intervalo(inicio, inicio + duracion)
             if self._horizonte is not None and intervalo.fin > self._horizonte.fin:
                 break
             compatibles = [
                 recurso for recurso in candidatos
-                if recurso.esta_disponible(intervalo)
-                and _ocupacion_maxima(ocupacion[recurso.id], intervalo) < recurso.capacidad
+                if self._cubierto_por_ventana(recurso.id, intervalo)
+                and _hay_cupo(ocupacion[recurso.id], intervalo, recurso.capacidad)
             ]
             if len(compatibles) >= actividad.cantidad_recursos:
                 desde = preferencia % len(compatibles)
@@ -170,26 +180,46 @@ class Decodificador:
                 return Asignacion(actividad_id, frozenset(r.id for r in elegidos), intervalo)
         return None
 
-    @staticmethod
+    def _cubierto_por_ventana(self, recurso_id: str, intervalo: Intervalo) -> bool:
+        """Igual que Recurso.esta_disponible, sobre las ventanas ya extraídas."""
+        inicio, fin = intervalo.inicio, intervalo.fin
+        return any(desde <= inicio and fin <= hasta for desde, hasta in self._ventanas[recurso_id])
+
     def _instantes_candidatos(
-        minimo: datetime, candidatos: Sequence[Recurso], ocupacion: dict[str, list[Intervalo]],
+        self, actividad_id: str, minimo: datetime, candidatos: Sequence[Recurso],
+        ocupacion: dict[str, list[Intervalo]],
     ) -> list[datetime]:
         """Instantes donde puede cambiar la factibilidad: inicios de ventana y fines de ocupación."""
-        instantes = {minimo}
+        inicios = self._inicios_de_ventana[actividad_id]
+        instantes = {minimo, *inicios[bisect_right(inicios, minimo):]}
         for recurso in candidatos:
-            instantes.update(v.inicio for v in recurso.disponibilidad if v.inicio > minimo)
             instantes.update(i.fin for i in ocupacion[recurso.id] if i.fin > minimo)
         return sorted(instantes)
 
 
+def _hay_cupo(ocupados: list[Intervalo], intervalo: Intervalo, capacidad: int) -> bool:
+    """Indica si el recurso aún puede recibir otra asignación en el intervalo.
+
+    Equivale a `_ocupacion_maxima(ocupados, intervalo) < capacidad`, pero evita el cálculo
+    cuando el resultado es evidente. Es el punto más repetido de la evolución.
+    """
+    if len(ocupados) < capacidad:        # ni con todas superpuestas se alcanzaría la capacidad
+        return True
+    inicio, fin = intervalo.inicio, intervalo.fin
+    superpuestos = [o for o in ocupados if o.inicio < fin and inicio < o.fin]
+    if len(superpuestos) < capacidad:
+        return True
+    return _ocupacion_maxima(superpuestos, intervalo) < capacidad
+
+
 def _ocupacion_maxima(ocupados: list[Intervalo], intervalo: Intervalo) -> int:
     """Máximo de asignaciones simultáneas de un recurso dentro del intervalo."""
+    inicio, fin = intervalo.inicio, intervalo.fin
     eventos = []
     for otro in ocupados:
-        comun = otro.interseccion(intervalo)
-        if comun is not None:
-            eventos.append((comun.inicio, 1))
-            eventos.append((comun.fin, -1))
+        if otro.inicio < fin and inicio < otro.fin:
+            eventos.append((max(otro.inicio, inicio), 1))
+            eventos.append((min(otro.fin, fin), -1))
     eventos.sort()
     actual = maximo = 0
     for _, cambio in eventos:
