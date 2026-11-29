@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from random import Random
 from statistics import fmean
 from time import perf_counter
@@ -44,6 +44,11 @@ class ResultadoGenetico:
     def generaciones_ejecutadas(self) -> int:
         return len(self.historial)
 
+    @property
+    def segundos_evolucion(self) -> float:
+        """Tiempo de la evolución sola. `segundos` incluye además el cálculo de la solución inicial."""
+        return self.segundos - self.base.segundos
+
     def ahorro(self) -> tuple[float, float | None]:
         """Diferencia de costo frente al algoritmo base y su porcentaje, si el costo base no es cero."""
         diferencia = self.base.aptitud.costo - self.aptitud.costo
@@ -62,6 +67,8 @@ class ResultadoGenetico:
             "asignadas": self.aptitud.asignadas,
             "pendientes": self.aptitud.pendientes,
             "conflictos_duros": len(self.aptitud.conflictos_duros),
+            "diagnostico": self.aptitud.validacion.a_dict() if self.aptitud.validacion else None,
+            "motivos_pendientes": dict(sorted(self.pendientes.items())),
             "generaciones_ejecutadas": self.generaciones_ejecutadas,
             "motivo_parada": self.motivo_parada,
             "base": {
@@ -82,6 +89,8 @@ class ResultadoGenetico:
         }
         if incluir_tiempo:
             resumen["segundos"] = self.segundos
+            resumen["segundos_base"] = self.base.segundos
+            resumen["segundos_evolucion"] = self.segundos_evolucion
         return resumen
 
 
@@ -90,11 +99,13 @@ class AlgoritmoGenetico:
 
     def __init__(
         self, escenario: Escenario, configuracion: ConfiguracionGenetica,
-        horizonte: Intervalo | None = None,
+        horizonte: Intervalo | None = None, criterio: str = "prioridad",
     ) -> None:
         self._escenario = escenario
         self._configuracion = configuracion
-        self._base = AlgoritmoBase(escenario, horizonte)
+        self._horizonte = horizonte
+        self._criterio = criterio
+        self._base = AlgoritmoBase(escenario, horizonte, criterio)
         self._decodificador = Decodificador(escenario, horizonte)
         self._evaluador = EvaluadorAptitud(escenario, horizonte)
         self._limites = {
@@ -104,7 +115,10 @@ class AlgoritmoGenetico:
         self._cache: dict[Cromosoma, tuple[ResultadoDecodificacion, ResultadoAptitud]] = {}
 
     def ejecutar(self) -> ResultadoGenetico:
+        """Cada llamada parte sin cachés: ejecutarla dos veces tarda lo mismo y da el mismo resultado."""
         inicio = perf_counter()
+        self._cache.clear()
+        self._evaluador.limpiar_cache()
         configuracion = self._configuracion
         azar = Random(configuracion.semilla)
         operadores = OperadoresGeneticos(azar, self._limites, configuracion.tamano_torneo)
@@ -146,7 +160,7 @@ class AlgoritmoGenetico:
 
     def _poblacion_inicial(self, azar: Random) -> list[Cromosoma]:
         """Incluye la solución greedy para que el resultado nunca sea peor que el algoritmo base."""
-        poblacion = [Cromosoma.desde_orden(AlgoritmoBase.orden(self._escenario))]
+        poblacion = [Cromosoma.desde_orden(AlgoritmoBase.orden(self._escenario, self._criterio))]
         while len(poblacion) < self._configuracion.poblacion:
             poblacion.append(Cromosoma.aleatorio(self._limites, azar))
         return poblacion
@@ -195,7 +209,20 @@ class AlgoritmoGenetico:
         )
 
 
-def evaluar_genetico(escenario: Escenario, semilla: int) -> dict[str, object]:
-    """Evaluador para comparar_ejecuciones (RF-07). Excluye el tiempo para que los resultados sean comparables."""
-    configuracion = ConfiguracionGenetica(poblacion=20, generaciones=20, semilla=semilla)
-    return AlgoritmoGenetico(escenario, configuracion).ejecutar().resumen(incluir_tiempo=False)
+def evaluar_genetico(
+    escenario: Escenario, semilla: int, horizonte: Intervalo | None = None,
+    configuracion: ConfiguracionGenetica | None = None,
+) -> dict[str, object]:
+    """Evaluador para comparar_ejecuciones (RF-07). Excluye el tiempo para que los resultados sean comparables.
+
+    Para fijar el horizonte y los parámetros se pasa con functools.partial, que sí se
+    puede enviar a otro proceso (una lambda, no):
+
+        evaluador = partial(evaluar_genetico, horizonte=horizonte, configuracion=configuracion)
+
+    `semilla` reemplaza a la semilla de la configuración: cada trabajo usa la suya.
+    """
+    base = configuracion or ConfiguracionGenetica(poblacion=20, generaciones=20)
+    return AlgoritmoGenetico(
+        escenario, replace(base, semilla=semilla), horizonte,
+    ).ejecutar().resumen(incluir_tiempo=False)
