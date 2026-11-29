@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, replace
 from random import Random
 from statistics import fmean
@@ -114,8 +115,12 @@ class AlgoritmoGenetico:
         }
         self._cache: dict[Cromosoma, tuple[ResultadoDecodificacion, ResultadoAptitud]] = {}
 
-    def ejecutar(self) -> ResultadoGenetico:
-        """Cada llamada parte sin cachés: ejecutarla dos veces tarda lo mismo y da el mismo resultado."""
+    def ejecutar(self, progreso: Callable[[RegistroGeneracion, int], None] | None = None) -> ResultadoGenetico:
+        """Cada llamada parte sin cachés: ejecutarla dos veces tarda lo mismo y da el mismo resultado.
+
+        progreso, si se indica, se llama al terminar cada generación con su registro y el
+        máximo de generaciones. Solo informa: no influye en el resultado.
+        """
         inicio = perf_counter()
         self._cache.clear()
         self._evaluador.limpiar_cache()
@@ -143,6 +148,8 @@ class AlgoritmoGenetico:
                 sin_mejora += 1
             mejor_factible = self._actualizar_mejor_factible(mejor_factible, evaluados)
             historial.append(self._registrar(generacion, evaluados, mejor))
+            if progreso is not None:
+                progreso(historial[-1], configuracion.generaciones)
 
             if configuracion.paciencia is not None and sin_mejora >= configuracion.paciencia:
                 motivo = "sin_mejora"

@@ -53,7 +53,7 @@ def metricas_de_registro(registro: RegistroEjecucion, etiqueta: str | None = Non
     """
     guardado = registro.escenario_guardado()
     planificacion = registro.planificacion()
-    horizonte = guardado.horizonte or _horizonte_de(guardado.escenario)
+    horizonte = guardado.horizonte or horizonte_del_escenario(guardado.escenario)
     utilizaciones = [
         valor for valor in utilizacion_por_recurso(planificacion, guardado.escenario, horizonte).values()
         if valor is not None
@@ -77,7 +77,7 @@ def metricas_de_registro(registro: RegistroEjecucion, etiqueta: str | None = Non
     )
 
 
-def _horizonte_de(escenario) -> Intervalo:
+def horizonte_del_escenario(escenario) -> Intervalo:
     """Sin horizonte guardado, se usa el rango de las disponibilidades de los recursos."""
     ventanas = [v for r in escenario.recursos.values() for v in r.disponibilidad]
     return Intervalo(min(v.inicio for v in ventanas), max(v.fin for v in ventanas))

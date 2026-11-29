@@ -93,7 +93,7 @@ editores de Windows.
 | Campo | Contenido |
 |---|---|
 | `id`, `fecha`, `algoritmo` | `E001`, fecha local, `greedy` o `genetico` |
-| `parametros` | Configuración del genético o criterio de orden del greedy |
+| `parametros` | Configuración del genético y criterio de orden del algoritmo inicial (`criterio_orden`) |
 | `semillas` | `{"algoritmo": 2026, "escenario": 2026}` |
 | `escenario` | **Copia completa** del escenario, con su `huella` |
 | `asignaciones` | Actividad, recursos, inicio y fin |

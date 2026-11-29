@@ -24,6 +24,14 @@ de los procesos y la transferencia de datos. Se usa `perf_counter`.
 Para un experimento final se deben repetir mediciones, conservar el equipo,
 versión del código, parámetros y entradas, e informar la variabilidad.
 
+## Desde el menú
+
+La opción **Procesamiento paralelo** de `python -m planificador` usa el escenario activo. Pide
+qué evaluar (muestra aleatoria o genético completo), el número de evaluaciones, la cantidad de
+procesos y la semilla, y ofrece ejecutar solo en secuencial, solo en paralelo o comparar. La
+comparación muestra los tiempos, las evaluaciones, la equivalencia de los resultados, la
+aceleración y una observación sobre la sobrecarga. Ver [consola.md](consola.md).
+
 ## Comparar sobre un escenario elegido
 
 Por defecto, la CLI genera el escenario con `--tamano` y `--semilla`. Con `--escenario` usa

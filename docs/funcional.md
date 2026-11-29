@@ -15,6 +15,18 @@ python -m pytest tests/test_funcional.py -q
 La demostración muestra tres equivalencias y el costo de una entrada parcial de
 análisis. No presenta esa entrada como una planificación factible.
 
+## Desde el menú
+
+En `python -m planificador`, la opción **Análisis funcional** pide elegir los datos:
+
+- **El escenario activo:** recursos activos y actividades por prioridad.
+- **Una ejecución guardada:** además, costo por recurso, tareas retrasadas, utilización por
+  recurso y la comparación funcional frente a imperativa de las tres operaciones.
+
+Las métricas de una ejecución usan la copia del escenario guardada con ella, así que no
+cambian si el escenario se edita después. El menú no modifica ni el escenario ni la
+planificación. Ver [consola.md](consola.md).
+
 ## Operaciones disponibles
 
 - `filtrar_recursos_activos(recursos)`: devuelve una tupla mediante `filter`.
