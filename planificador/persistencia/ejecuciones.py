@@ -180,7 +180,8 @@ def registro_de_genetico(resultado: ResultadoGenetico,
         "base": _metricas(resultado.base.aptitud),
     }
     return crear_registro(
-        "genetico", resultado.planificacion, fuente, asdict(resultado.configuracion),
+        "genetico", resultado.planificacion, fuente,
+        {**asdict(resultado.configuracion), "criterio_orden": resultado.base.criterio},
         metricas, resultado.pendientes, resultado.configuracion.semilla,
         evolucion=[asdict(r) for r in resultado.historial],
         tiempos={"total_segundos": resultado.segundos, "base_segundos": resultado.base.segundos},
