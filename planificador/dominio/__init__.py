@@ -8,6 +8,7 @@ from planificador.dominio.enums import (
 )
 from planificador.dominio.excepciones import (
     CicloDependenciaError,
+    PersistenciaError,
     PlanificadorError,
     ReferenciaError,
     ValidacionError,
@@ -25,6 +26,7 @@ __all__ = [
     "EstadoActividad",
     "EstadoRecurso",
     "Intervalo",
+    "PersistenciaError",
     "PlanificadorError",
     "Planificacion",
     "Prioridad",

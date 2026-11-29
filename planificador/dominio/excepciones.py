@@ -18,6 +18,15 @@ class ReferenciaError(PlanificadorError):
     """Un ID no existe o está duplicado."""
 
 
+class PersistenciaError(PlanificadorError):
+    """Un archivo no se pudo leer o escribir, o su contenido no es válido."""
+
+    def __init__(self, ruta: object, motivo: str) -> None:
+        self.ruta = str(ruta)
+        self.motivo = motivo
+        super().__init__(f"{self.ruta}: {motivo}")
+
+
 class CicloDependenciaError(PlanificadorError):
     """Las dependencias entre actividades forman un ciclo."""
 
