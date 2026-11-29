@@ -19,13 +19,13 @@ imperativa, orientada a objetos, funcional, declarativa (motor de reglas) y para
 | Análisis funcional (RF-06) | ✅ | `planificador/funcional` |
 | Secuencial frente a paralelo (RF-07) | ✅ | `planificador/paralelo` |
 | Escenarios (RF-08) | ✅ Generar, cargar y guardar (JSON) | `planificador/escenarios`, `planificador/persistencia` |
-| Comparación de algoritmos (RF-09) | ✅ Tabla completa, interpretación y validez por huella. ⏳ Acceso desde el menú | `planificador/algoritmos/comparacion.py` |
-| Persistencia (RF-10) | ✅ Historial E001…: guardar, abrir sin recalcular, exportar, eliminar. ⏳ Acceso desde el menú | `planificador/persistencia` |
-| Menú integrado (RF-11) | ⏳ Pendiente | `planificador/interfaz` |
+| Comparación de algoritmos (RF-09) | ✅ Tabla completa, interpretación y validez por huella | `planificador/algoritmos/comparacion.py` |
+| Persistencia (RF-10) | ✅ Historial E001…: guardar, abrir sin recalcular, exportar, eliminar, ejecutar de nuevo | `planificador/persistencia` |
+| Menú integrado (RF-11) | ✅ `python -m planificador`: recorre todos los requisitos | `planificador/interfaz` |
 
 El detalle de lo que falta, las decisiones tomadas y el orden de trabajo están en
-[Plan_Correcciones_SC250.md](Plan_Correcciones_SC250.md). Mientras no exista el menú,
-cada módulo tiene su propio comando de demostración (ver [Uso](#uso)).
+[Plan_Correcciones_SC250.md](Plan_Correcciones_SC250.md). El programa se usa desde el menú
+(ver [Uso](#uso)); cada módulo conserva además su propio comando de demostración.
 
 ## Requisitos
 
@@ -78,6 +78,25 @@ uv run pytest tests/test_validacion.py     # un archivo
 
 Todos los comandos se ejecutan desde la raíz del repositorio. Con pip, cambie
 `uv run python` por `python`. En el tamaño se escribe `pequeno`, sin ñ.
+
+### Menú principal
+
+```powershell
+uv run python -m planificador
+```
+
+Un solo menú da acceso a escenarios, recursos, actividades, los dos algoritmos, la validación,
+la comparación, el análisis funcional, el paralelismo y el historial. Los datos se validan al
+ingresarlos y los errores no cierran el programa. Cada ejecución se guarda con su ID y se puede
+reabrir después sin recalcular.
+
+Demostración mínima: **Escenarios** > Cargar > `datos/escenario_ejemplo.json`, luego **Ejecutar
+algoritmo inicial**, **Optimización genética** (Enter acepta los valores por defecto) y
+**Comparación de resultados** con `E001` y `E002`. Guía completa en [docs/consola.md](docs/consola.md).
+
+### Comandos independientes
+
+Cada módulo también se puede ejecutar por separado, como demostración:
 
 ### Escenarios (RF-08)
 
@@ -173,7 +192,7 @@ planificador/
   paralelo/      evaluaciones secuenciales y paralelas
   escenarios/    generador reproducible
   persistencia/  escenarios e historial de ejecuciones en JSON
-  interfaz/      (pendiente) menú de consola
+  interfaz/      menú de consola
 tests/           pruebas automatizadas (pytest)
 docs/            documentación por módulo
 datos/           escenario de ejemplo (los datos de trabajo no se versionan)
