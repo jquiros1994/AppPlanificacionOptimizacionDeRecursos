@@ -14,12 +14,12 @@ imperativa, orientada a objetos, funcional, declarativa (motor de reglas) y para
 |---|---|---|
 | Modelo de dominio y validaciones (RF-01, RF-02) | ✅ Entidades validadas, edición atómica, ciclos detectados | `planificador/dominio` |
 | Motor de reglas (RF-03) | ✅ Veredicto FACTIBLE / NO FACTIBLE, diagnóstico con IDs e intervalos | `planificador/reglas` |
-| Algoritmo inicial (RF-04) | ✅ Greedy determinista | `planificador/algoritmos` |
+| Algoritmo inicial (RF-04) | ✅ Greedy determinista, criterio elegible, tabla por actividad | `planificador/algoritmos` |
 | Algoritmo genético (RF-05) | ✅ | `planificador/algoritmos` |
 | Análisis funcional (RF-06) | ✅ | `planificador/funcional` |
 | Secuencial frente a paralelo (RF-07) | ✅ | `planificador/paralelo` |
 | Escenarios (RF-08) | ✅ Generar, cargar y guardar (JSON) | `planificador/escenarios`, `planificador/persistencia` |
-| Comparación de algoritmos (RF-09) | ⏳ Comparación básica en la CLI | — |
+| Comparación de algoritmos (RF-09) | ✅ Tabla completa, interpretación y validez por huella. ⏳ Acceso desde el menú | `planificador/algoritmos/comparacion.py` |
 | Persistencia (RF-10) | ✅ Historial E001…: guardar, abrir sin recalcular, exportar, eliminar. ⏳ Acceso desde el menú | `planificador/persistencia` |
 | Menú integrado (RF-11) | ⏳ Pendiente | `planificador/interfaz` |
 
@@ -71,6 +71,7 @@ uv run pytest tests/test_validacion.py     # un archivo
 | `test_genetico.py` | Decodificador, aptitud, operadores y ciclo evolutivo |
 | `test_regresion.py` | Cifras de `Resultados.xlsx`: deben mantenerse salvo cambio intencional |
 | `test_funcional.py`, `test_paralelo.py`, `test_generador_escenarios.py` | RF-06, RF-07 y RF-08 |
+| `test_comparacion.py` | Comparación (RF-09), tabla por actividad, criterio de orden, tiempos y evaluador paralelo |
 | `test_persistencia.py` | Guardar y cargar, archivos dañados o alterados, escritura atómica e historial |
 
 ## Uso
@@ -105,12 +106,15 @@ Formato, validaciones y ejemplos completos en [docs/persistencia.md](docs/persis
 ```powershell
 uv run python -m planificador.algoritmos --tamano pequeno --detalle
 uv run python -m planificador.algoritmos --tamano mediano --poblacion 40 --generaciones 80 --semilla 2026
-uv run python -m planificador.algoritmos --tamano pequeno --json
+uv run python -m planificador.algoritmos --escenario datos/escenario_ejemplo.json --detalle
+uv run python -m planificador.algoritmos --tamano pequeno --criterio fecha_limite
 ```
 
-Muestra el plan inicial y el genético lado a lado, su factibilidad, la evolución de la
-aptitud y, con `--detalle`, las asignaciones y los motivos de cada pendiente. Parámetros,
-fórmula de aptitud y criterio de factibilidad en [docs/genetico.md](docs/genetico.md).
+Muestra el plan inicial y el genético lado a lado, con la comparación de RF-09 (asignadas,
+costo, retraso, recursos, utilización, violaciones, tiempo y aptitud), su interpretación y
+la evolución. Con `--detalle`, la tabla por actividad. `--escenario` usa un escenario
+guardado. Parámetros y fórmula de aptitud en [docs/genetico.md](docs/genetico.md);
+comparación en [docs/comparacion.md](docs/comparacion.md).
 
 ### Análisis funcional (RF-06)
 
@@ -124,6 +128,7 @@ Ver [docs/funcional.md](docs/funcional.md).
 
 ```powershell
 uv run python -m planificador.paralelo --tamano mediano --evaluaciones 4 --procesos 2
+uv run python -m planificador.paralelo --escenario datos/escenario_ejemplo.json --evaluador genetico
 ```
 
 Ver [docs/paralelo.md](docs/paralelo.md). En escenarios pequeños, el paralelo suele ser más
