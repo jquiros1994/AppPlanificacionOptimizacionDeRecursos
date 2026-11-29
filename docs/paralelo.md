@@ -24,6 +24,27 @@ de los procesos y la transferencia de datos. Se usa `perf_counter`.
 Para un experimento final se deben repetir mediciones, conservar el equipo,
 versión del código, parámetros y entradas, e informar la variabilidad.
 
+## Comparar sobre un escenario elegido
+
+Por defecto, la CLI genera el escenario con `--tamano` y `--semilla`. Con `--escenario` usa
+uno guardado, y con `--evaluador genetico` ejecuta el algoritmo genético completo en cada
+evaluación, con el horizonte del escenario:
+
+```powershell
+uv run python -m planificador.paralelo --escenario datos/escenario_ejemplo.json --evaluador genetico --generaciones 20 --evaluaciones 4 --procesos 2
+```
+
+Para que la comparación sea válida, ambas modalidades reciben el mismo escenario, las
+mismas semillas (derivadas de `--semilla`), los mismos parámetros y el mismo horizonte.
+Los resultados incluyen el diagnóstico completo y deben coincidir entre procesos: el orden
+de las incidencias no depende de la semilla de hash de cada proceso.
+
+**Interpretar la aceleración:** es `tiempo_secuencial / tiempo_paralelo`. Con pocas
+evaluaciones o un escenario pequeño, el costo de crear procesos y copiar los datos supera
+la ganancia y el resultado es menor que 1 (desaceleración). Mejora cuando cada evaluación
+es costosa (genético en un escenario mediano o grande) y hay más evaluaciones que procesos.
+Una sola medición no basta: para un experimento hay que repetirla e informar la variabilidad.
+
 ## Evaluador de muestra
 
 `evaluar_muestra` construye una planificación aleatoria y calcula costos,

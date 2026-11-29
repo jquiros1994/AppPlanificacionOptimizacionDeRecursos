@@ -139,6 +139,38 @@ garantiza que baje el costo: puede subirlo si asigna más actividades o reduce r
 Cada `RegistroGeneracion` guarda `generacion`, `mejor`, `promedio`, `peor`,
 `factibles` y `mejor_historico`.
 
+## Tiempos
+
+Cada ejecución parte sin cachés (ni de cromosomas ni de validaciones), así que
+ejecutar dos veces la misma instancia tarda lo mismo y da el mismo resultado.
+
+| Tiempo | Qué incluye |
+|---|---|
+| `resultado.base.segundos` | Solo el algoritmo inicial: ordenar, decodificar y evaluar |
+| `resultado.segundos_evolucion` | Solo la evolución |
+| `resultado.segundos` | **Total**: el cálculo inicial más la evolución |
+
+La construcción de candidatos del decodificador y del evaluador ocurre al crear la
+instancia y no se mide. En las comparaciones, el tiempo del genético es el total, porque
+es lo que cuesta obtener esa solución. Se mide con `perf_counter`.
+
+## Ejemplo
+
+Escenario pequeño (semilla 2026) con los parámetros por defecto:
+
+| | Inicial | Genético |
+|---|---|---|
+| Asignadas / pendientes | 18 / 2 | 18 / 2 |
+| Costo | 71,000.00 | 71,000.00 |
+| Horas de retraso | 94.25 | 73.25 |
+| Aptitud | 365,611,631 | 365,296,631 |
+| Factible | sí | sí |
+
+El costo no cambia, así que no hay ahorro; la mejora es de 21 horas de retraso. Con
+`--poblacion 40 --generaciones 80` en el escenario mediano el costo baja de 444,250.00
+a 434,750.00 (2.14 %) y el retraso de 550.75 h a 525.75 h. La comparación completa y su
+interpretación están en [comparacion.md](comparacion.md).
+
 ## Integración
 
 ```python
@@ -150,11 +182,19 @@ resultado.planificacion
 resultado.resumen()
 ```
 
-Para RF-07 se puede usar `evaluar_genetico` con `comparar_ejecuciones`:
+`resumen()` incluye el diagnóstico completo del motor (`diagnostico`) y el motivo de
+cada actividad pendiente (`motivos_pendientes`).
+
+Para RF-07 se usa `evaluar_genetico` con `comparar_ejecuciones`. Para fijar el horizonte
+y los parámetros se pasa con `functools.partial`, que sí se puede enviar a otros procesos
+(una lambda no). La semilla de cada trabajo reemplaza a la de la configuración:
 
 ```python
-from planificador.algoritmos import evaluar_genetico
+from functools import partial
+from planificador.algoritmos import ConfiguracionGenetica, evaluar_genetico
 from planificador.paralelo import ConfiguracionParalela, comparar_ejecuciones
 
-comparacion = comparar_ejecuciones(escenario, ConfiguracionParalela(), evaluar_genetico)
+evaluador = partial(evaluar_genetico, horizonte=horizonte,
+                    configuracion=ConfiguracionGenetica(poblacion=20, generaciones=20))
+comparacion = comparar_ejecuciones(escenario, ConfiguracionParalela(), evaluador)
 ```

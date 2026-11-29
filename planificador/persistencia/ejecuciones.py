@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from planificador.algoritmos import ResultadoBase, ResultadoGenetico
+from planificador.algoritmos.resultado import FilaActividad, tabla_actividades
 from planificador.algoritmos.evaluador_aptitud import ResultadoAptitud
 from planificador.dominio import PersistenciaError, Planificacion
 from planificador.escenarios import EscenarioGenerado
@@ -59,6 +60,12 @@ class RegistroEjecucion:
 
     def planificacion(self) -> Planificacion:
         return planificacion_desde_datos(self.asignaciones, self.algoritmo, self.semillas.get("algoritmo"))
+
+    def tabla_actividades(self) -> tuple[FilaActividad, ...]:
+        """Detalle por actividad (RF-04), calculado con la copia del escenario guardada."""
+        return tabla_actividades(
+            self.planificacion(), self.escenario_guardado().escenario, self.pendientes,
+        )
 
     def escenario_guardado(self) -> EscenarioGuardado:
         return escenario_desde_documento(self.escenario, f"{self.id or 'ejecución'}.escenario")
@@ -154,10 +161,11 @@ def _metricas(aptitud: ResultadoAptitud) -> dict[str, Any]:
     }
 
 
-def registro_de_base(resultado: ResultadoBase, fuente: EscenarioGuardado | EscenarioGenerado,
-                     criterio: str = "prioridad, fecha límite e ID") -> RegistroEjecucion:
+def registro_de_base(resultado: ResultadoBase,
+                     fuente: EscenarioGuardado | EscenarioGenerado) -> RegistroEjecucion:
     return crear_registro(
-        "greedy", resultado.planificacion, fuente, {"criterio_orden": criterio},
+        "greedy", resultado.planificacion, fuente,
+        {"criterio_orden": resultado.criterio, "descripcion_criterio": resultado.descripcion_criterio},
         _metricas(resultado.aptitud), resultado.pendientes,
         tiempos={"algoritmo_segundos": resultado.segundos},
     )
