@@ -9,3 +9,8 @@ __pycache__/
 dist/
 build/
 .vscode/
+
+# Datos de trabajo locales: escenarios guardados y ejecuciones del historial.
+# datos/escenario_ejemplo.json sí se versiona.
+datos/escenarios/
+datos/ejecuciones/
