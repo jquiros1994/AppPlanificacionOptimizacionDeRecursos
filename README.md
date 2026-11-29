@@ -18,9 +18,9 @@ imperativa, orientada a objetos, funcional, declarativa (motor de reglas) y para
 | Algoritmo genético (RF-05) | ✅ | `planificador/algoritmos` |
 | Análisis funcional (RF-06) | ✅ | `planificador/funcional` |
 | Secuencial frente a paralelo (RF-07) | ✅ | `planificador/paralelo` |
-| Generación de escenarios (RF-08) | ✅ Generar. ⏳ Cargar y guardar | `planificador/escenarios` |
+| Escenarios (RF-08) | ✅ Generar, cargar y guardar (JSON) | `planificador/escenarios`, `planificador/persistencia` |
 | Comparación de algoritmos (RF-09) | ⏳ Comparación básica en la CLI | — |
-| Persistencia (RF-10) | ⏳ Pendiente | `planificador/persistencia` |
+| Persistencia (RF-10) | ✅ Historial E001…: guardar, abrir sin recalcular, exportar, eliminar. ⏳ Acceso desde el menú | `planificador/persistencia` |
 | Menú integrado (RF-11) | ⏳ Pendiente | `planificador/interfaz` |
 
 El detalle de lo que falta, las decisiones tomadas y el orden de trabajo están en
@@ -58,6 +58,7 @@ uv export --format requirements-txt --no-hashes --no-emit-project -o requirement
 
 ```powershell
 uv run pytest                              # todas (con pip: python -m pytest, o pytest)
+uv run python -m pytest                    # igual, si Windows bloquea el ejecutable pytest.exe
 uv run pytest -m "not lento"               # omite las de varios segundos
 uv run --isolated --python 3.12 pytest     # compatibilidad con Python 3.12
 uv run pytest tests/test_validacion.py     # un archivo
@@ -70,6 +71,7 @@ uv run pytest tests/test_validacion.py     # un archivo
 | `test_genetico.py` | Decodificador, aptitud, operadores y ciclo evolutivo |
 | `test_regresion.py` | Cifras de `Resultados.xlsx`: deben mantenerse salvo cambio intencional |
 | `test_funcional.py`, `test_paralelo.py`, `test_generador_escenarios.py` | RF-06, RF-07 y RF-08 |
+| `test_persistencia.py` | Guardar y cargar, archivos dañados o alterados, escritura atómica e historial |
 
 ## Uso
 
@@ -84,6 +86,19 @@ uv run python -m planificador.escenarios --tamano mediano --semilla 2026
 
 Genera 20/5, 100/20 o 500/50 actividades y recursos, de forma reproducible por semilla.
 Detalles en [docs/escenarios.md](docs/escenarios.md).
+
+### Guardar y cargar escenarios y ejecuciones (RF-08, RF-10)
+
+Hasta que exista el menú, se usa desde Python. `datos/escenario_ejemplo.json` es un
+escenario listo para cargar:
+
+```python
+from planificador.persistencia import cargar_escenario, RepositorioEjecuciones
+activo = cargar_escenario("datos/escenario_ejemplo.json")
+RepositorioEjecuciones().listar()     # historial en datos/ejecuciones/
+```
+
+Formato, validaciones y ejemplos completos en [docs/persistencia.md](docs/persistencia.md).
 
 ### Algoritmo inicial y genético (RF-04, RF-05)
 
@@ -152,10 +167,11 @@ planificador/
   funcional/     métricas con funciones puras y comparación imperativa
   paralelo/      evaluaciones secuenciales y paralelas
   escenarios/    generador reproducible
-  persistencia/  (pendiente) guardado y carga
+  persistencia/  escenarios e historial de ejecuciones en JSON
   interfaz/      (pendiente) menú de consola
 tests/           pruebas automatizadas (pytest)
 docs/            documentación por módulo
+datos/           escenario de ejemplo (los datos de trabajo no se versionan)
 ```
 
 ## Flujo de trabajo del equipo

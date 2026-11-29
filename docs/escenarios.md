@@ -31,7 +31,8 @@ Los intervalos respetan la convención semiabierta del dominio.
 
 Para repetir la generación, conservar tamaño, semilla, fecha inicial, días,
 versión del generador y versión del código. El resumen contiene los parámetros;
-guardar los datos completos y cargarlos es responsabilidad de persistencia.
+guardar los datos completos y cargarlos es responsabilidad de persistencia:
+ver [persistencia.md](persistencia.md).
 
 ## Decisiones de generación
 
