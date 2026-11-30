@@ -61,7 +61,7 @@ Detalles que conviene conocer:
 - **Editar recursos y actividades** valida de nuevo todos los campos. Si una dependencia
   nueva no existe o forma un ciclo, muestra la cadena (`A002 → A005 → A002`) y deja el
   escenario intacto.
-- **Escenarios grandes:** el genético avisa que puede tardar varios minutos.
+- **Escenarios grandes:** el genético avisa que puede tardar. Con los valores por defecto, el grande (500 actividades) tarda cerca de un minuto.
 
 ## Demostración mínima (RF-11)
 
