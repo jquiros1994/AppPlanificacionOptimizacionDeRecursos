@@ -23,9 +23,26 @@ imperativa, orientada a objetos, funcional, declarativa (motor de reglas) y para
 | Persistencia (RF-10) | ✅ Historial E001…: guardar, abrir sin recalcular, exportar, eliminar, ejecutar de nuevo | `planificador/persistencia` |
 | Menú integrado (RF-11) | ✅ `python -m planificador`: recorre todos los requisitos | `planificador/interfaz` |
 
-El detalle de lo que falta, las decisiones tomadas y el orden de trabajo están en
-[Plan_Correcciones_SC250.md](Plan_Correcciones_SC250.md). El programa se usa desde el menú
-(ver [Uso](#uso)); cada módulo conserva además su propio comando de demostración.
+El programa se usa desde el menú (ver [Uso](#uso)); cada módulo conserva además su propio
+comando de demostración. Las decisiones tomadas y el orden de trabajo están en
+[Plan_Correcciones_SC250.md](Plan_Correcciones_SC250.md).
+
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [arquitectura.md](docs/arquitectura.md) | Módulos, dependencias, flujo y paradigmas |
+| [reglas.md](docs/reglas.md) | Restricciones, códigos de incidencia y cómo agregar reglas |
+| [genetico.md](docs/genetico.md) | Algoritmo inicial, genético y fórmula de aptitud |
+| [funcional.md](docs/funcional.md) | Análisis funcional |
+| [paralelo.md](docs/paralelo.md) | Secuencial frente a paralelo |
+| [escenarios.md](docs/escenarios.md) | Generador de escenarios |
+| [persistencia.md](docs/persistencia.md) | Formato JSON e historial |
+| [comparacion.md](docs/comparacion.md) | Comparación de ejecuciones |
+| [consola.md](docs/consola.md) | Menú y demostración |
+| [resultados_experimentales.md](docs/resultados_experimentales.md) | Experimentos y cómo repetirlos |
+| [evidencia_pruebas.md](docs/evidencia_pruebas.md) | Resultado de las pruebas en Python 3.14 y 3.12 |
+| [articulo_cientifico.pdf](docs/articulo_cientifico.pdf) | Artículo (borrador); el texto se edita en `docs/articulo/articulo.md` |
 
 ## Requisitos
 
@@ -73,6 +90,8 @@ uv run pytest tests/test_validacion.py     # un archivo
 | `test_funcional.py`, `test_paralelo.py`, `test_generador_escenarios.py` | RF-06, RF-07 y RF-08 |
 | `test_comparacion.py` | Comparación (RF-09), tabla por actividad, criterio de orden, tiempos y evaluador paralelo |
 | `test_persistencia.py` | Guardar y cargar, archivos dañados o alterados, escritura atómica e historial |
+| `test_consola.py` | Menú, entradas inválidas, cancelaciones y la secuencia de demostración |
+| `test_experimentos.py`, `test_rendimiento.py` | Datos y tablas del informe; equivalencia de las optimizaciones |
 
 ## Uso
 
@@ -109,8 +128,8 @@ Detalles en [docs/escenarios.md](docs/escenarios.md).
 
 ### Guardar y cargar escenarios y ejecuciones (RF-08, RF-10)
 
-Hasta que exista el menú, se usa desde Python. `datos/escenario_ejemplo.json` es un
-escenario listo para cargar:
+Lo normal es usarlo desde el menú (**Escenarios** e **Historial**). También se puede
+usar desde Python; `datos/escenario_ejemplo.json` es un escenario listo para cargar:
 
 ```python
 from planificador.persistencia import cargar_escenario, RepositorioEjecuciones
@@ -153,6 +172,23 @@ uv run python -m planificador.paralelo --escenario datos/escenario_ejemplo.json 
 Ver [docs/paralelo.md](docs/paralelo.md). En escenarios pequeños, el paralelo suele ser más
 lento por el costo de crear procesos: el resultado lo informa como desaceleración.
 
+### Experimentos del informe
+
+```powershell
+uv run python -m planificador.experimentos            # calidad y rendimiento (cerca de una hora)
+uv run python -m planificador.experimentos.informe    # actualiza las tablas del informe
+```
+
+Conecte el equipo a la corriente y no cierre la tapa: los tiempos dependen de ello. Mientras
+corre, el programa pide a Windows que no suspenda el equipo.
+Ver [docs/resultados_experimentales.md](docs/resultados_experimentales.md).
+
+El artículo toma las tablas y figuras de esos datos:
+
+```powershell
+uv run --with reportlab python docs/articulo/generar.py
+```
+
 ### Guardar la salida en un archivo
 
 Use `--salida`, que escribe JSON en UTF-8:
@@ -193,6 +229,7 @@ planificador/
   escenarios/    generador reproducible
   persistencia/  escenarios e historial de ejecuciones en JSON
   interfaz/      menú de consola
+  experimentos/  corridas de calidad y rendimiento para el informe
 tests/           pruebas automatizadas (pytest)
 docs/            documentación por módulo
 datos/           escenario de ejemplo (los datos de trabajo no se versionan)

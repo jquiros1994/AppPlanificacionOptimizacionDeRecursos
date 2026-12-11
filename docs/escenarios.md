@@ -5,17 +5,21 @@ de `planificador.dominio`; no modifica el dominio ni el motor de reglas.
 
 ## Ejecutar desde la carpeta del proyecto, en la terminal
 
-python -m planificador.escenarios --tamano pequeno --semilla 2026
-python -m planificador.escenarios --tamano mediano --semilla 2026
-python -m planificador.escenarios --tamano grande --semilla 2026
-python -m pytest tests/test_generador_escenarios.py -q
+```powershell
+uv run python -m planificador.escenarios --tamano pequeno --semilla 2026
+uv run python -m planificador.escenarios --tamano mediano --semilla 2026
+uv run python -m planificador.escenarios --tamano grande --semilla 2026
+uv run python -m pytest tests/test_generador_escenarios.py -q
+```
 
+Desde el menú: **Escenarios** > Generar, Cargar, Guardar o Ver resumen.
 
 Los tamaños son 20 actividades/5 recursos, 100/20 y 500/50. En el argumento
 se escribe `pequeno` sin ñ. Se puede cambiar `--fecha 2027-01-04` y `--dias 5`.
 
 ## Integración con los demás módulos
 
+```python
 from planificador.escenarios import ConfiguracionEscenario, generar_escenario
 
 configuracion = ConfiguracionEscenario(tamano="mediano", semilla=2026)
@@ -23,6 +27,7 @@ generado = generar_escenario(configuracion)
 escenario = generado.escenario
 horizonte = generado.horizonte
 metadatos = generado.resumen()
+```
 
 El algoritmo inicial y el genético deben recibir este mismo escenario y
 usar el horizonte suministrado (el día inicial a las 08:00 hasta el último
