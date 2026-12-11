@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-01T21:55:56",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.4",
+  "procesador": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "procesadores_logicos": 14,
+  "con_corriente": true,
+  "commit": "5124b96e83050ee20c9edcd958b58181ba8b78c8",
+  "cambios_sin_confirmar_en_planificador": [
+    "?? planificador/experimentos/"
+  ],
+  "comando": "python -m planificador.experimentos ",
+  "fin": "2026-12-01T22:01:06",
+  "rapido": false
+}
